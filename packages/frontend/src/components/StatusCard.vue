@@ -35,6 +35,20 @@ onMounted(refresh)
         </div>
       </div>
 
+      <div v-else-if="status.clamavRunnable === false" class="alert alert-error mb-6 shadow-md">
+        <svg xmlns="http://www.w3.org/2000/svg" class="shrink-0 h-5 w-5" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+          <line x1="12" y1="9" x2="12" y2="13" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+        <div>
+          <p class="font-semibold">ClamAV no puede ejecutarse</p>
+          <p class="text-sm opacity-80">{{ status.error }}</p>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
         <!-- Versión ClamAV -->
         <div class="stat bg-base-200 rounded-xl border border-base-300 shadow">
@@ -48,7 +62,8 @@ onMounted(refresh)
           <div class="stat-title text-xs uppercase tracking-wider opacity-60">Versión ClamAV</div>
           <div class="stat-value text-primary text-2xl mt-1">{{ status.version || '—' }}</div>
           <div class="stat-desc mt-1">
-            <span v-if="status.clamavInstalled" class="text-success font-medium">● Instalado</span>
+            <span v-if="status.clamavInstalled && status.clamavRunnable === false" class="text-error font-medium">● Instalado, no ejecuta</span>
+            <span v-else-if="status.clamavInstalled" class="text-success font-medium">● Instalado</span>
             <span v-else class="text-error font-medium">● No encontrado</span>
           </div>
         </div>
